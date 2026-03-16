@@ -1,0 +1,31 @@
+<section class="promo-banner" style="background: {{ section.settings.bg_color }};">
+  <div class="container promo-banner__inner">
+    <div class="promo-banner__text">
+      <h2 style="color: {{ section.settings.title_color }};">{{ section.settings.title }}</h2>
+      <p style="color: {{ section.settings.text_color }};">{{ section.settings.text }}</p>
+      <a href="{{ section.settings.btn_url }}" class="btn btn--primary btn--lg">{{ section.settings.btn_text }}</a>
+    </div>
+    {%- if section.settings.image != blank -%}
+      <div class="promo-banner__img">
+        <img src="{{ section.settings.image | img_url: '700x500' }}" alt="{{ section.settings.title }}" loading="lazy">
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banner promocional",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Color fondo", "default": "#1a1a2e" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Setup perfecto, productividad máxima" },
+    { "type": "color", "id": "title_color", "label": "Color título", "default": "#ffffff" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Descubre nuestra selección curada de accesorios para transformar tu escritorio." },
+    { "type": "color", "id": "text_color", "label": "Color texto", "default": "#a0a0b0" },
+    { "type": "text", "id": "btn_text", "label": "Texto botón", "default": "Descubrir ahora" },
+    { "type": "url", "id": "btn_url", "label": "Enlace botón" },
+    { "type": "image_picker", "id": "image", "label": "Imagen" }
+  ],
+  "presets": [{ "name": "Banner promocional" }]
+}
+{% endschema %}

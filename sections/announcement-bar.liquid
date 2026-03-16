@@ -1,0 +1,14 @@
+<div class="announcement-bar" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <p>{{ section.settings.text }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Barra de anuncio",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Texto", "default": "🚀 Envío gratis en pedidos superiores a 50€" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#1a1a2e" },
+    { "type": "color", "id": "text_color", "label": "Color de texto", "default": "#ffffff" }
+  ]
+}
+{% endschema %}

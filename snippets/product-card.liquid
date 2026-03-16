@@ -1,0 +1,51 @@
+<div class="product-card">
+  <a href="{{ product.url }}" class="product-card__img-wrap">
+    {%- if product.featured_image -%}
+      <img
+        src="{{ product.featured_image | img_url: '500x500' }}"
+        alt="{{ product.title | escape }}"
+        loading="lazy"
+        class="product-card__img product-card__img--primary"
+      >
+      {%- if product.images[1] -%}
+        <img
+          src="{{ product.images[1] | img_url: '500x500' }}"
+          alt="{{ product.title | escape }}"
+          loading="lazy"
+          class="product-card__img product-card__img--secondary"
+        >
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder-img' }}
+    {%- endif -%}
+
+    {%- if product.compare_at_price > product.price -%}
+      <span class="product-badge product-badge--sale">Oferta</span>
+    {%- endif -%}
+    {%- unless product.available -%}
+      <span class="product-badge product-badge--sold">Agotado</span>
+    {%- endunless -%}
+  </a>
+
+  <div class="product-card__info">
+    <p class="product-card__vendor">{{ product.vendor }}</p>
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+    <div class="product-card__price">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="price price--sale">{{ product.price | money }}</span>
+        <span class="price price--compare">{{ product.compare_at_price | money }}</span>
+      {%- else -%}
+        <span class="price">{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+    <button
+      class="btn btn--primary btn--sm add-to-cart-quick"
+      data-product-id="{{ product.variants.first.id }}"
+      {% unless product.available %}disabled{% endunless %}
+    >
+      {%- if product.available -%}Añadir al carrito{%- else -%}Agotado{%- endif -%}
+    </button>
+  </div>
+</div>

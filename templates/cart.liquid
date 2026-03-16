@@ -1,0 +1,59 @@
+<div class="cart-page container">
+  <h1>Tu carrito</h1>
+
+  {% if cart.item_count == 0 %}
+    <div class="cart-empty-state">
+      <p>🛒 Tu carrito está vacío</p>
+      <a href="/collections/all" class="btn btn--primary">Seguir comprando</a>
+    </div>
+  {% else %}
+    <div class="cart-page__inner">
+      <div class="cart-items">
+        {% form 'cart' %}
+          {% for item in cart.items %}
+            <div class="cart-item">
+              <a href="{{ item.url }}">
+                <img src="{{ item.image | img_url: '120x120' }}" alt="{{ item.title }}">
+              </a>
+              <div class="cart-item__info">
+                <a href="{{ item.url }}" class="cart-item__title">{{ item.title }}</a>
+                {%- unless item.variant.title == 'Default Title' -%}
+                  <p class="cart-item__variant">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                <p class="cart-item__price">{{ item.final_price | money }}</p>
+                <div class="cart-item__qty">
+                  <button type="button" class="qty-btn" data-action="decrease" data-key="{{ item.key }}">−</button>
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-key="{{ item.key }}">
+                  <button type="button" class="qty-btn" data-action="increase" data-key="{{ item.key }}">+</button>
+                </div>
+              </div>
+              <div class="cart-item__total">
+                <p>{{ item.final_line_price | money }}</p>
+                <a href="/cart/change?line={{ forloop.index }}&quantity=0" class="cart-item__remove">Eliminar</a>
+              </div>
+            </div>
+          {% endfor %}
+          <button type="submit" name="update" class="btn btn--outline">Actualizar carrito</button>
+        {% endform %}
+      </div>
+
+      <div class="cart-summary">
+        <h3>Resumen del pedido</h3>
+        <div class="cart-summary__row">
+          <span>Subtotal</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <div class="cart-summary__row">
+          <span>Envío</span>
+          <span>Calculado en el checkout</span>
+        </div>
+        <div class="cart-summary__total">
+          <span>Total</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <a href="/checkout" class="btn btn--primary btn--full btn--lg">Finalizar compra</a>
+        <a href="/collections/all" class="btn btn--outline btn--full">Seguir comprando</a>
+      </div>
+    </div>
+  {% endif %}
+</div>

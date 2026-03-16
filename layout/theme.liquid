@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    {%- if template == 'index' -%}{{ shop.name }} — Accesorios de Escritorio Premium
+    {%- elsif page_title -%}{{ page_title }} | {{ shop.name }}
+    {%- else -%}{{ shop.name }}{%- endif -%}
+  </title>
+  <meta name="description" content="{{ page_description | default: shop.description | escape }}">
+  {{ content_for_header }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body class="template-{{ template | replace: '.', '-' }}">
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="main-content" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer__overlay"></div>
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <h2>Tu carrito</h2>
+        <button class="cart-drawer__close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="cart-drawer__body">
+        {% if cart.item_count == 0 %}
+          <p class="cart-empty">Tu carrito está vacío</p>
+        {% else %}
+          {% for item in cart.items %}
+            <div class="cart-item">
+              <img src="{{ item.image | img_url: '100x100' }}" alt="{{ item.title }}">
+              <div class="cart-item__info">
+                <p class="cart-item__title">{{ item.title }}</p>
+                <p class="cart-item__price">{{ item.final_price | money }}</p>
+                <div class="cart-item__qty">
+                  <button class="qty-btn" data-action="decrease" data-key="{{ item.key }}">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button class="qty-btn" data-action="increase" data-key="{{ item.key }}">+</button>
+                </div>
+              </div>
+              <button class="cart-item__remove" data-key="{{ item.key }}">✕</button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+      <div class="cart-drawer__footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <a href="/checkout" class="btn btn--primary btn--full">Finalizar compra</a>
+        <a href="/cart" class="btn btn--outline btn--full">Ver carrito</a>
+      </div>
+    </div>
+  </div>
+
+  {{ 'theme.js' | asset_url | script_tag }}
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "current": {
+    "color_primary": "#1a1a2e",
+    "color_secondary": "#e94560",
+    "color_background": "#ffffff",
+    "color_text": "#333333",
+    "color_button": "#e94560",
+    "color_button_text": "#ffffff",
+    "font_heading": "inter_n4",
+    "font_body": "inter_n4",
+    "font_size_base": 16,
+    "logo_width": 150,
+    "show_announcement": true,
+    "announcement_text": "🚚 Envío gratis en pedidos mayores a $50",
+    "show_vendor": true,
+    "show_sku": false,
+    "products_per_row": "3",
+    "show_quick_add": true,
+    "footer_tagline": "Tu espacio de trabajo, perfectamente equipado.",
+    "social_instagram": "",
+    "social_facebook": "",
+    "social_tiktok": ""
+  },
+  "presets": {}
+}

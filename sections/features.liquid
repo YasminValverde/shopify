@@ -1,0 +1,41 @@
+<section class="features section">
+  <div class="container">
+    <div class="features__grid">
+      {% for block in section.blocks %}
+        <div class="feature-item" {{ block.shopify_attributes }}>
+          <div class="feature-item__icon">{{ block.settings.icon }}</div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Características",
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Característica",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Emoji/Icono", "default": "🚀" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Envío rápido" },
+        { "type": "textarea", "id": "text", "label": "Descripción", "default": "Recibe tu pedido en 24-48h en toda España." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Características",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "🚀", "title": "Envío en 24h", "text": "Entrega express en toda España." } },
+        { "type": "feature", "settings": { "icon": "🔒", "title": "Pago seguro", "text": "Transacciones 100% protegidas." } },
+        { "type": "feature", "settings": { "icon": "↩️", "title": "30 días devolución", "text": "Sin preguntas, sin complicaciones." } },
+        { "type": "feature", "settings": { "icon": "💬", "title": "Soporte 24/7", "text": "Estamos aquí para ayudarte siempre." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

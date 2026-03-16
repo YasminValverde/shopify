@@ -1,0 +1,105 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Buscar productos...",
+      "submit": "Buscar",
+      "no_results": "Sin resultados para \"{{ terms }}\""
+    },
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Siguiente"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Agregar al carrito",
+      "sold_out": "Agotado",
+      "unavailable": "No disponible",
+      "quantity": "Cantidad",
+      "sku": "SKU",
+      "vendor": "Marca",
+      "description": "Descripción",
+      "quick_add": "Agregar rápido",
+      "view_details": "Ver detalles"
+    },
+    "general": {
+      "from_price_html": "Desde {{ price }}"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Colecciones",
+      "all_products": "Todos los productos",
+      "sort_by": "Ordenar por",
+      "filter": "Filtrar",
+      "items_count": "{{ count }} productos"
+    },
+    "sorting": {
+      "featured": "Destacados",
+      "price_ascending": "Precio: menor a mayor",
+      "price_descending": "Precio: mayor a menor",
+      "title_ascending": "A-Z",
+      "title_descending": "Z-A",
+      "date_descending": "Más recientes",
+      "date_ascending": "Más antiguos"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Tu carrito",
+      "empty": "Tu carrito está vacío",
+      "continue_shopping": "Seguir comprando",
+      "subtotal": "Subtotal",
+      "checkout": "Finalizar compra",
+      "remove": "Eliminar",
+      "quantity": "Cant.",
+      "note": "Notas del pedido",
+      "note_placeholder": "Agrega una nota a tu pedido..."
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Iniciar sesión",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Entrar",
+      "forgot_password": "¿Olvidaste tu contraseña?"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "submit": "Registrarse"
+    },
+    "account": {
+      "title": "Mi cuenta",
+      "orders": "Historial de pedidos",
+      "details": "Datos de la cuenta"
+    },
+    "orders": {
+      "title": "Pedido",
+      "date": "Fecha",
+      "status": "Estado",
+      "total": "Total",
+      "none": "Aún no has realizado ningún pedido."
+    }
+  },
+  "newsletter": {
+    "label": "Correo electrónico",
+    "placeholder": "Ingresa tu correo",
+    "submit": "Suscribirme",
+    "success": "¡Gracias por suscribirte!"
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ shop_name }}. Todos los derechos reservados."
+  },
+  "404": {
+    "title": "Página no encontrada",
+    "message": "La página que buscas no existe.",
+    "back_home": "Volver al inicio"
+  },
+  "accessibility": {
+    "skip_to_content": "Saltar al contenido",
+    "close": "Cerrar",
+    "open_menu": "Abrir menú",
+    "close_menu": "Cerrar menú"
+  }
+}

@@ -1,0 +1,58 @@
+<section class="categories section">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.subtitle }}</p>
+    </div>
+    <div class="categories__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="category-card" {{ block.shopify_attributes }}>
+          <div class="category-card__img">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | img_url: '600x600' }}" alt="{{ block.settings.title }}" loading="lazy">
+            {%- else -%}
+              <div class="category-card__placeholder">{{ block.settings.title | slice: 0 }}</div>
+            {%- endif -%}
+          </div>
+          <div class="category-card__info">
+            <h3>{{ block.settings.title }}</h3>
+            <span>{{ block.settings.count }} productos →</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Categorías",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Explora por categoría" },
+    { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Todo lo que necesitas para tu setup perfecto" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Categoría",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "title", "label": "Nombre", "default": "Organizadores" },
+        { "type": "text", "id": "count", "label": "Nº productos", "default": "24" },
+        { "type": "url", "id": "url", "label": "Enlace" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Categorías",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Organizadores", "count": "24" } },
+        { "type": "category", "settings": { "title": "Iluminación", "count": "18" } },
+        { "type": "category", "settings": { "title": "Soportes", "count": "15" } },
+        { "type": "category", "settings": { "title": "Periféricos", "count": "32" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

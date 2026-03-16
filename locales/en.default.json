@@ -1,0 +1,105 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Search products...",
+      "submit": "Search",
+      "no_results": "No results for \"{{ terms }}\""
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "sku": "SKU",
+      "vendor": "Brand",
+      "description": "Description",
+      "quick_add": "Quick add",
+      "view_details": "View details"
+    },
+    "general": {
+      "from_price_html": "From {{ price }}"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Collections",
+      "all_products": "All products",
+      "sort_by": "Sort by",
+      "filter": "Filter",
+      "items_count": "{{ count }} products"
+    },
+    "sorting": {
+      "featured": "Featured",
+      "price_ascending": "Price: Low to High",
+      "price_descending": "Price: High to Low",
+      "title_ascending": "A-Z",
+      "title_descending": "Z-A",
+      "date_descending": "Newest",
+      "date_ascending": "Oldest"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your cart",
+      "empty": "Your cart is empty",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "remove": "Remove",
+      "quantity": "Qty",
+      "note": "Order notes",
+      "note_placeholder": "Add a note to your order..."
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgot_password": "Forgot your password?"
+    },
+    "register": {
+      "title": "Create account",
+      "submit": "Register"
+    },
+    "account": {
+      "title": "My account",
+      "orders": "Order history",
+      "details": "Account details"
+    },
+    "orders": {
+      "title": "Order",
+      "date": "Date",
+      "status": "Status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "placeholder": "Enter your email",
+    "submit": "Subscribe",
+    "success": "Thanks for subscribing!"
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ shop_name }}. All rights reserved."
+  },
+  "404": {
+    "title": "Page not found",
+    "message": "The page you're looking for doesn't exist.",
+    "back_home": "Back to home"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu"
+  }
+}

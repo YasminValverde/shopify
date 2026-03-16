@@ -1,0 +1,51 @@
+<section class="testimonials section">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.title }}</h2>
+    </div>
+    <div class="testimonials__grid">
+      {% for block in section.blocks %}
+        <div class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-card__stars">
+            {% for i in (1..5) %}★{% endfor %}
+          </div>
+          <p class="testimonial-card__text">"{{ block.settings.text }}"</p>
+          <div class="testimonial-card__author">
+            <strong>{{ block.settings.name }}</strong>
+            <span>{{ block.settings.role }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonios",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Lo que dicen nuestros clientes" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonio",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Texto", "default": "Increíble calidad, mi escritorio nunca había lucido tan bien. Totalmente recomendado." },
+        { "type": "text", "id": "name", "label": "Nombre", "default": "Carlos M." },
+        { "type": "text", "id": "role", "label": "Cargo", "default": "Diseñador UX" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonios",
+      "blocks": [
+        { "type": "testimonial", "settings": { "name": "Carlos M.", "role": "Diseñador UX", "text": "Increíble calidad, mi escritorio nunca había lucido tan bien." } },
+        { "type": "testimonial", "settings": { "name": "Laura P.", "role": "Desarrolladora", "text": "El organizador de cables cambió mi vida. Todo limpio y ordenado." } },
+        { "type": "testimonial", "settings": { "name": "Marcos R.", "role": "Streamer", "text": "El soporte para monitor es robusto y elegante. Perfecto para mi setup." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

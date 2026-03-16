@@ -1,0 +1,43 @@
+<section class="featured-products section">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.subtitle }}</p>
+      <a href="{{ section.settings.collection_url }}" class="btn btn--outline">Ver todos</a>
+    </div>
+    <div class="products-grid">
+      {%- assign collection = collections[section.settings.collection] -%}
+      {%- for product in collection.products limit: section.settings.products_count -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <div class="product-card product-card--placeholder">
+            <div class="product-card__img-wrap">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'product-card__placeholder-img' }}
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__vendor">Marca</p>
+              <h3 class="product-card__title">Producto de ejemplo {{ i }}</h3>
+              <p class="product-card__price">29,99 €</p>
+              <button class="btn btn--primary btn--sm">Añadir al carrito</button>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Productos destacados",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Más vendidos" },
+    { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Los favoritos de nuestra comunidad" },
+    { "type": "collection", "id": "collection", "label": "Colección" },
+    { "type": "url", "id": "collection_url", "label": "Enlace ver todos" },
+    { "type": "range", "id": "products_count", "label": "Nº de productos", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Productos destacados" }]
+}
+{% endschema %}

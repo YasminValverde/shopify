@@ -1,0 +1,99 @@
+<div class="product-page container">
+  <div class="product-page__gallery">
+    <div class="product-gallery">
+      <div class="product-gallery__main">
+        <img id="main-image" src="{{ product.featured_image | img_url: '800x800' }}" alt="{{ product.title }}">
+        {%- if product.compare_at_price > product.price -%}
+          <span class="product-badge product-badge--sale">Oferta</span>
+        {%- endif -%}
+      </div>
+      <div class="product-gallery__thumbs">
+        {% for image in product.images %}
+          <img src="{{ image | img_url: '150x150' }}" alt="{{ product.title }}" class="thumb {% if forloop.first %}active{% endif %}" data-src="{{ image | img_url: '800x800' }}">
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="product-page__info">
+    <p class="product-vendor">{{ product.vendor }}</p>
+    <h1 class="product-title">{{ product.title }}</h1>
+
+    <div class="product-price">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="price price--sale">{{ product.price | money }}</span>
+        <span class="price price--compare">{{ product.compare_at_price | money }}</span>
+        <span class="price-badge">-{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}%</span>
+      {%- else -%}
+        <span class="price">{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="product-description">
+      {{ product.description }}
+    </div>
+
+    {% form 'product', product %}
+      {%- if product.variants.size > 1 -%}
+        <div class="product-variants">
+          {% for option in product.options_with_values %}
+            <div class="variant-group">
+              <label>{{ option.name }}</label>
+              <div class="variant-options">
+                {% for value in option.values %}
+                  <button type="button" class="variant-btn {% if option.selected_value == value %}active{% endif %}" data-option="{{ option.position }}" data-value="{{ value }}">{{ value }}</button>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+          <select name="id" id="variant-select" class="visually-hidden">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {%- endif -%}
+
+      <div class="product-qty">
+        <label>Cantidad</label>
+        <div class="qty-selector">
+          <button type="button" class="qty-btn" id="qty-decrease">−</button>
+          <input type="number" name="quantity" value="1" min="1" id="qty-input">
+          <button type="button" class="qty-btn" id="qty-increase">+</button>
+        </div>
+      </div>
+
+      <div class="product-actions">
+        {%- if product.available -%}
+          <button type="submit" name="add" class="btn btn--primary btn--lg btn--full add-to-cart-btn">
+            <span>Añadir al carrito</span>
+          </button>
+        {%- else -%}
+          <button type="button" class="btn btn--disabled btn--lg btn--full" disabled>Agotado</button>
+        {%- endif -%}
+      </div>
+    {% endform %}
+
+    <div class="product-meta">
+      <p>✅ Envío gratis a partir de 50€</p>
+      <p>↩️ Devolución gratuita 30 días</p>
+      <p>🔒 Pago 100% seguro</p>
+    </div>
+  </div>
+</div>
+
+<section class="related-products section">
+  <div class="container">
+    <h2>También te puede gustar</h2>
+    <div class="products-grid">
+      {% assign related = product.collections.first.products %}
+      {% for p in related limit: 4 %}
+        {% unless p.id == product.id %}
+          {% render 'product-card', product: p %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
